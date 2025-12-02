@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "compile-run": "tsc && node dist/index.js",
+    "compile-run": "tsc && node bin/index.js",
     "dev": "nodemon --watch ./src -e ts --exec \"yarn compile-run\"",
     "local-install": "npm i -g",
     "prepublish": "yarn build"
