@@ -1,10 +1,10 @@
 #! /usr/bin/env node
-import fs from "fs";
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+import readline from "node:readline";
+import chalk from "chalk";
 import cliSelect from "cli-select";
 import ncp from "ncp";
-import chalk from "chalk";
-import { execSync } from "child_process";
-import readline from "readline";
 const fsPromises = fs.promises;
 export const readFile = (filePath) => {
     return fs.readFileSync(filePath, "utf-8");
@@ -20,7 +20,7 @@ export const sleep = (ms) => {
     return new Promise((resolve) => setTimeout(resolve, ms));
 };
 export const copyFile = async (source, target) => {
-    ncp(source, target, function (err) {
+    ncp(source, target, (err) => {
         if (err) {
             throw err;
         }

@@ -1,5 +1,5 @@
 #! /usr/bin/env node
-import _ from "lodash";
+import { merge } from "es-toolkit";
 import { asyncForEach, copyFile, deleteFolderIfExists, getSourcePath, getUserInput, makeFile, readFile, runCommand, selectOne, sleep, } from "./helpers.js";
 import { getTemplates } from "./templates.js";
 const packageManagers = ["pnpm", "yarn", "npm"];
@@ -79,8 +79,8 @@ const copyAllFiles = async ({ files, source, target, }) => {
     });
 };
 const mergePackages = async ({ packagePath, data, }) => {
-    let packageContent = JSON.parse(readFile(packagePath));
-    const mergedPackages = await _.merge(packageContent, data);
+    const packageContent = JSON.parse(readFile(packagePath));
+    const mergedPackages = await merge(packageContent, data);
     await deleteFolderIfExists(packagePath);
     makeFile(packagePath, JSON.stringify(mergedPackages, null, 2));
 };

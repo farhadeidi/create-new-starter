@@ -1,6 +1,6 @@
 #! /usr/bin/env node
 
-import _ from "lodash";
+import { merge } from "es-toolkit";
 import {
 	asyncForEach,
 	copyFile,
@@ -145,7 +145,7 @@ const mergePackages = async ({
 	data: { [K: string]: unknown };
 }) => {
 	const packageContent = JSON.parse(readFile(packagePath));
-	const mergedPackages = await _.merge(packageContent, data);
+	const mergedPackages = await merge(packageContent, data);
 	await deleteFolderIfExists(packagePath);
 	makeFile(packagePath, JSON.stringify(mergedPackages, null, 2));
 };

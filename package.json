@@ -1,42 +1,41 @@
 {
-  "name": "create-new-starter",
-  "version": "1.3.4",
-  "type": "module",
-  "description": "Create a new starter template",
-  "main": "bin/index.js",
-  "repository": "https://github.com/farhadeidi/create-new-starter",
-  "author": "Farhad Eidi",
-  "license": "MIT",
-  "private": false,
-  "bin": {
-    "create-new-starter": "bin/index.js"
-  },
-  "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
-    "compile-run": "tsc && node bin/index.js",
-    "dev": "nodemon --watch ./src -e ts --exec \"yarn compile-run\"",
-    "local-install": "npm i -g",
-    "prepublish": "yarn build"
-  },
-  "nodemonConfig": {
-    "ignore": [
-      "**/test/**",
-      "**/templates/**"
-    ],
-    "delay": 0
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.3.8",
-    "@types/lodash": "^4.14.191",
-    "@types/node": "^18.11.9",
-    "nodemon": "^2.0.20",
-    "typescript": "^4.9.3"
-  },
-  "dependencies": {
-    "chalk": "^5.1.2",
-    "cli-select": "^1.1.2",
-    "lodash": "^4.17.21",
-    "ncp": "^2.0.0"
-  }
+	"name": "create-new-starter",
+	"version": "1.3.4",
+	"type": "module",
+	"description": "Create a new starter template",
+	"main": "bin/index.js",
+	"repository": "https://github.com/farhadeidi/create-new-starter",
+	"author": "Farhad Eidi",
+	"license": "MIT",
+	"private": false,
+	"bin": {
+		"create-new-starter": "bin/index.js"
+	},
+	"scripts": {
+		"build": "tsc",
+		"watch": "tsc -w",
+		"compile-run": "tsc && node bin/index.js",
+		"dev": "nodemon --watch ./src -e ts --exec \"yarn compile-run\"",
+		"local-install": "npm i -g",
+		"prepublish": "yarn build"
+	},
+	"nodemonConfig": {
+		"ignore": [
+			"**/test/**",
+			"**/templates/**"
+		],
+		"delay": 0
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.8",
+		"@types/node": "^24.10.1",
+		"nodemon": "^3.1.11",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"chalk": "^5.6.2",
+		"cli-select": "^1.1.2",
+		"es-toolkit": "^1.42.0",
+		"ncp": "^2.0.0"
+	}
 }
