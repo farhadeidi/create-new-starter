@@ -27,6 +27,7 @@
     "delay": 0
   },
   "devDependencies": {
+    "@biomejs/biome": "2.3.8",
     "@types/lodash": "^4.14.191",
     "@types/node": "^18.11.9",
     "nodemon": "^2.0.20",
